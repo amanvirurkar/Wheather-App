@@ -1,0 +1,95 @@
+<!-- Html code start here -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheather App</title>
+    <link rel="stylesheet" href="wheather.css">
+</head>
+<body>
+    <div class="display">
+        <h1>Wheather App</h1>
+        <input type="text" id="cityInput" placeholder="Enter city name"> <br> <br>
+        <button id="getWeatherBtn">Get Weather</button>
+        <div id="weatherResult"></div>
+
+<!--  CSS started from  here  Css is for Styling the Web-->
+
+        <style>
+            body{
+    font-family: Arial, sans-serif;
+    background-color: #e0e0e0;
+    margin: 0;
+    padding: 0;
+    background-image: url("pexels-blitzboy-1144176.jpg");
+    background-size: cover;
+}
+.display{
+
+   text-align: center;
+   backdrop-filter: blur(5px);
+   -webkit-backdrop-filter: blur(10px);
+   margin-left: 570px;
+    margin-top: 80px;
+    background-color: rgba(255, 255, 255, 0.2);
+    height: 450px;
+    width: 420px;
+    border-radius: 10px;
+    
+}
+#cityInput{
+    padding: 10px;
+    
+    width: 300px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+#getWeatherBtn{
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background-color: #2d65c4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+        </style>
+
+<!-- Javascript code start from here-->
+
+    <script>
+    document.getElementById('getWeatherBtn').addEventListener('click', function () {
+    const city = document.getElementById('cityInput').value;
+    if (city) {
+        fetch(`http://api.weatherapi.com/v1/current.json?key=9b4d93d78e7e4d4ea46110601251309&q=${city}&aqi=no`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    
+                    document.getElementById('weatherResult').innerHTML = `<p>${data.error.message}</p>`;
+                } else {
+                    
+                    document.getElementById('weatherResult').innerHTML = `
+                        <h2>Weather in ${data.location.name}, ${data.location.country}</h2>
+                        <p>Temperature: ${data.current.temp_c} °C</p>
+                        <p>Condition: ${data.current.condition.text}</p>
+                        <img src="${data.current.condition.icon}" alt="Weather Icon">
+                        <p>Humidity: ${data.current.humidity}%</p>
+                        <p>Wind Speed: ${data.current.wind_kph} kph</p>
+                    `;
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                document.getElementById('weatherResult').innerHTML = `<p>Error fetching data</p>`;
+            });
+    } else {
+        alert('Please enter a city name');
+    }
+});
+</script>
+    </div>
+</body>
+</html>
